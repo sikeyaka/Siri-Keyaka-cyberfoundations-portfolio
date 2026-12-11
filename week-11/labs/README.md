@@ -1,43 +1,58 @@
-# Week 11 submission guide
+# Week 11 – Identity and Access Management (IAM) & Active Directory
 
-1. Unzip this export. Keep the folder structure.
-2. Open **your own** CyberFoundations portfolio repository on GitHub (not the template).
-3. Go into (or create) `week-11/labs/`. Use **Add file → Upload files**, drag in the six lab files, this README and the `evidence/` folder, preview the changes, write a descriptive commit message and choose **Commit changes**.
-4. Upload `week-11/README.md` to `week-11/`. If a README already exists there, replace it only on purpose.
-5. Open the committed files and check your name and latest answers appear.
+## Overview
 
-Downloading or uploading does not submit anything for grading. Grading submission instructions are provided separately. Screenshots are optional (`assets/screenshots/week-11/`). Don't delete other weeks' work.
+This week's labs focused on identity management, authentication, authorization, least privilege, account lifecycle management, and identity-based security investigations within the simulated Cloud Heights environment.
 
-## Three guided labs → six legacy files
+## Completed Labs
 
-The filenames stay unchanged for your portfolio. One guided lab can use more than one file, and classic Lab 02 holds work from guided Labs 1 and 2.
+### Lab 02 – Authentication vs. Authorization
+- Investigated successful authentication followed by denied resource access.
+- Modified group membership based on an approved access request.
+- Verified read-only access while maintaining least privilege.
 
-### Guided Lab 1 — Who Has Access?
+[View Lab Report](lab-02-authentication-vs-authorization.md)
 
-Classic Lab 01 holds optional worked-example practice; classic Lab 02 holds your required Blair prediction and access explanation.
+### Lab 05 – Joiner, Mover, Leaver
+- Managed an employee department transfer across AD DS and cloud directories.
+- Removed former permissions and granted approved role-based access.
+- Disabled a departing contractor's cloud account, revoked sessions, and identified remaining offboarding requirements.
 
-- [lab-01-identity-directory.md](lab-01-identity-directory.md)
-- [lab-02-authentication-vs-authorization.md](lab-02-authentication-vs-authorization.md)
+[View Lab Report](lab-05-joiner-mover-leaver.md)
 
-### Guided Lab 2 — Update Someone's Access
+### Lab 06 – Identity Investigation and Case File
+- Analyzed historical sign-in and audit logs.
+- Investigated suspected brute-force activity, privilege escalation, and potential session hijacking.
+- Correlated security events, assessed risk, and recommended remediation actions.
+- Completed Portfolio Deliverable 4: IAM Investigation Case File.
 
-Classic Lab 02 also holds your Blair correction; classic Lab 05 holds required T502/T503 answers and any optional T501/T504/Azure practice.
+[View Portfolio Deliverable 4](lab-06-identity-investigation-case-file.md)
 
-- [lab-02-authentication-vs-authorization.md](lab-02-authentication-vs-authorization.md)
-- [lab-05-joiner-mover-leaver.md](lab-05-joiner-mover-leaver.md)
+## Evidence and Documentation
 
-### Guided Lab 3 — Explain What You Found
+Seven evidence captures support the access tests, directory changes, and investigation findings.
 
-Classic Lab 06 holds your findings, comparison, own activity, limitations and Case File. Its starting-hypothesis question is optional practice.
+- [Evidence Index](evidence/week11-evidence-index.md)
+- [Historical Sign-in Logs](evidence/historical-signins.tsv)
+- [Historical Audit Logs](evidence/historical-audit.tsv)
+- [Simulator Activity](evidence/simulator-activity.json)
 
-- [lab-06-identity-investigation-case-file.md](lab-06-identity-investigation-case-file.md)
+## Skills Demonstrated
 
-### Optional extensions
+- Identity and Access Management (IAM)
+- Active Directory and Microsoft Entra ID concepts
+- Role-Based Access Control (RBAC)
+- Least privilege and access validation
+- Identity lifecycle management
+- Security log analysis and event correlation
+- Incident investigation and remediation recommendations
 
-Classic Labs 03 and 04 contain optional practice only. Empty optional answers do not block completion.
+## Completion Status
 
-- [lab-03-build-and-manage-directory.md](lab-03-build-and-manage-directory.md)
-- [lab-04-least-privilege-challenge.md](lab-04-least-privilege-challenge.md)
+All required guided lab activities and Portfolio Deliverable 4 were completed. 
 
-Required answers are labelled **Required answer**. Every optional question is labelled **Optional practice**; an empty optional answer says **Optional practice not completed**, not missing required work. Saved optional answers are kept.
+All activities were conducted within a fictional training simulation.
 
+---
+
+*CyberVisionaries Institute | Cyber Foundations*
