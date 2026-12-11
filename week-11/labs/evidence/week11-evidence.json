@@ -1,0 +1,1175 @@
+[
+  {
+    "id": "EV-84CAB0-001",
+    "slot": "E03",
+    "mission": "M02",
+    "title": "Successful sign-in + the access result before your change",
+    "captured_revision": 3,
+    "content_hash": "720d65a96e25ecf304cfcb7dac0b5e8fd74dc99b3722137388933da7aeabfcfb",
+    "origin": "simulator_capture",
+    "caption": "The sign-in record shows that Blair successfully authenticated using a managed device. The before-change access test records a DENY decision for Case Summaries read access because no matching permission grant existed.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [
+        {
+          "id": "AT-84CAB0-3-1",
+          "seq": 3,
+          "mode": "current-access",
+          "paths": [],
+          "action": "read",
+          "device": "managed-blair",
+          "account": "cl-blair",
+          "reasons": [
+            "NO_MATCHING_GRANT"
+          ],
+          "session": "SES-84CAB0-1",
+          "decision": "deny",
+          "resource": "R-CASE",
+          "revision": 3,
+          "memberships": [
+            "GC-JUN"
+          ]
+        }
+      ],
+      "audits": [],
+      "groups": [],
+      "signins": [
+        {
+          "id": "LS-84CAB0-1-1",
+          "raw": {
+            "user": "blair@cvi-training.example",
+            "reason": "accepted",
+            "outcome": "success",
+            "event_id": "LS-84CAB0-1-1",
+            "time_utc": "2026-09-28T13:01:00Z",
+            "device_id": "managed-blair",
+            "source_ip": "192.0.2.11",
+            "mfa_detail": "challenged_now",
+            "application": "CaseDesk",
+            "correlation_id": "LC-84CAB0-1",
+            "scenario_location": "Office-A",
+            "authentication_method": "password_plus_mfa"
+          },
+          "seq": 1,
+          "account": "cl-blair"
+        }
+      ],
+      "tickets": [],
+      "accounts": [],
+      "historical": [],
+      "captured_revision": 3
+    }
+  },
+  {
+    "id": "EV-84CAB0-002",
+    "slot": "E04",
+    "mission": "M02",
+    "title": "Membership/access change audit + read result + update result",
+    "captured_revision": 6,
+    "content_hash": "d6af2bc54b72b0449ccd14b9ca8bfef874bd02998c62a62be2cbe7c637384e53",
+    "origin": "simulator_capture",
+    "caption": "The audit records the addition of Blair to Case-Readers under ticket T201. The retests show that read access to Case Summaries is allowed while update access remains denied, confirming that the change complies with the approved scope and least privilege.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [
+        {
+          "id": "AT-84CAB0-5-1",
+          "seq": 5,
+          "mode": "current-access",
+          "paths": [
+            {
+              "kind": "role",
+              "role": "RL-READ",
+              "group": "GC-READ",
+              "scope": "R-CASE",
+              "assignment": "AS-02"
+            }
+          ],
+          "action": "read",
+          "device": "managed-blair",
+          "account": "cl-blair",
+          "reasons": [
+            "ALLOW"
+          ],
+          "session": "SES-84CAB0-1",
+          "decision": "allow",
+          "resource": "R-CASE",
+          "revision": 5,
+          "memberships": [
+            "GC-JUN",
+            "GC-READ"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-6-1",
+          "seq": 6,
+          "mode": "current-access",
+          "paths": [],
+          "action": "update",
+          "device": "managed-blair",
+          "account": "cl-blair",
+          "reasons": [
+            "NO_MATCHING_GRANT"
+          ],
+          "session": "SES-84CAB0-1",
+          "decision": "deny",
+          "resource": "R-CASE",
+          "revision": 6,
+          "memberships": [
+            "GC-JUN",
+            "GC-READ"
+          ]
+        }
+      ],
+      "audits": [
+        {
+          "id": "LA-84CAB0-4-1",
+          "seq": 4,
+          "time": "2026-09-28T13:04:00Z",
+          "after": [
+            "GC-JUN",
+            "GC-READ"
+          ],
+          "before": [
+            "GC-JUN"
+          ],
+          "reason": "Add Blair to Case-Readers to grant read-only access to Case Summaries as approved in APP-201 under ticket T201. No editing or credential changes are authorized.",
+          "result": "accepted",
+          "target": "cl-blair",
+          "ticket": "T201",
+          "changed": [
+            "memberships"
+          ],
+          "activity": "group_member_added",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-4"
+        }
+      ],
+      "groups": [],
+      "signins": [],
+      "tickets": [],
+      "accounts": [],
+      "historical": [],
+      "captured_revision": 6
+    }
+  },
+  {
+    "id": "EV-84CAB0-003",
+    "slot": "E13",
+    "mission": "M05",
+    "title": "Alex before/after access and changes",
+    "captured_revision": 25,
+    "content_hash": "84d83857f16ae8dbb60678b62138371daf10ab337a09f8d353005013d835e23a",
+    "origin": "simulator_capture",
+    "caption": "At this point in Alex's move, the account snapshots and after-change tests show that both accounts remain enabled, Audit access is allowed, former Response access is denied, and Staff Handbook access is retained. The audit records document the department transfer, group membership changes and AD organizational placement under ticket T502.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [
+        {
+          "id": "AT-84CAB0-18-1",
+          "seq": 18,
+          "mode": "current-access",
+          "paths": [
+            {
+              "kind": "role",
+              "role": "RL-AUD",
+              "group": "GC-AUD",
+              "scope": "R-AUD",
+              "assignment": "AS-05"
+            }
+          ],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "cl-alex",
+          "reasons": [
+            "ALLOW"
+          ],
+          "session": "SES-84CAB0-17",
+          "decision": "allow",
+          "resource": "R-AUD",
+          "revision": 18,
+          "memberships": [
+            "GC-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-19-1",
+          "seq": 19,
+          "mode": "current-access",
+          "paths": [],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "cl-alex",
+          "reasons": [
+            "NO_MATCHING_GRANT"
+          ],
+          "session": "SES-84CAB0-17",
+          "decision": "deny",
+          "resource": "R-QUEUE",
+          "revision": 19,
+          "memberships": [
+            "GC-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-20-1",
+          "seq": 20,
+          "mode": "current-access",
+          "paths": [],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "cl-alex",
+          "reasons": [
+            "NO_MATCHING_GRANT"
+          ],
+          "session": "SES-84CAB0-17",
+          "decision": "deny",
+          "resource": "R-ABAC",
+          "revision": 20,
+          "memberships": [
+            "GC-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-22-1",
+          "seq": 22,
+          "mode": "current-access",
+          "paths": [
+            {
+              "kind": "acl",
+              "group": "GA-ALL",
+              "scope": "R-HAND"
+            }
+          ],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "ad-alex",
+          "reasons": [
+            "ALLOW"
+          ],
+          "session": "SES-84CAB0-21",
+          "decision": "allow",
+          "resource": "R-HAND",
+          "revision": 22,
+          "memberships": [
+            "GA-ALL",
+            "GA-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-23-1",
+          "seq": 23,
+          "mode": "current-access",
+          "paths": [
+            {
+              "kind": "acl",
+              "group": "GA-AUD",
+              "scope": "R-ADAUD"
+            }
+          ],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "ad-alex",
+          "reasons": [
+            "ALLOW"
+          ],
+          "session": "SES-84CAB0-21",
+          "decision": "allow",
+          "resource": "R-ADAUD",
+          "revision": 23,
+          "memberships": [
+            "GA-ALL",
+            "GA-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-24-1",
+          "seq": 24,
+          "mode": "current-access",
+          "paths": [],
+          "action": "read",
+          "device": "managed-alex",
+          "account": "ad-alex",
+          "reasons": [
+            "NO_MATCHING_GRANT"
+          ],
+          "session": "SES-84CAB0-21",
+          "decision": "deny",
+          "resource": "R-ADRESP",
+          "revision": 24,
+          "memberships": [
+            "GA-ALL",
+            "GA-AUD"
+          ]
+        },
+        {
+          "id": "AT-84CAB0-25-1",
+          "seq": 25,
+          "mode": "current-access",
+          "paths": [
+            {
+              "kind": "role",
+              "role": "RL-AUD",
+              "group": "GC-AUD",
+              "scope": "R-AUD",
+              "assignment": "AS-05"
+            }
+          ],
+          "action": "export",
+          "device": "managed-alex",
+          "account": "cl-alex",
+          "reasons": [
+            "ALLOW"
+          ],
+          "session": "SES-84CAB0-17",
+          "decision": "allow",
+          "resource": "R-AUD",
+          "revision": 25,
+          "memberships": [
+            "GC-AUD"
+          ]
+        }
+      ],
+      "audits": [
+        {
+          "id": "LA-84CAB0-8-1",
+          "seq": 8,
+          "time": "2026-09-28T13:08:00Z",
+          "after": "DEP-AUD",
+          "before": "DEP-RESP",
+          "result": "accepted",
+          "target": "P01",
+          "ticket": "T502",
+          "changed": [
+            "department"
+          ],
+          "activity": "department_changed",
+          "actorKind": "learner",
+          "targetType": "person",
+          "correlation": "LC-84CAB0-8"
+        },
+        {
+          "id": "LA-84CAB0-8-2",
+          "seq": 8,
+          "time": "2026-09-28T13:08:00Z",
+          "after": "DEP-AUD",
+          "before": "DEP-RESP",
+          "result": "accepted",
+          "target": "ad-alex",
+          "ticket": "T502",
+          "changed": [
+            "department"
+          ],
+          "activity": "department_changed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-8"
+        },
+        {
+          "id": "LA-84CAB0-8-3",
+          "seq": 8,
+          "time": "2026-09-28T13:08:00Z",
+          "after": "DEP-AUD",
+          "before": "DEP-RESP",
+          "result": "accepted",
+          "target": "cl-alex",
+          "ticket": "T502",
+          "changed": [
+            "department"
+          ],
+          "activity": "department_changed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-8"
+        },
+        {
+          "id": "LA-84CAB0-12-1",
+          "seq": 12,
+          "time": "2026-09-28T13:12:00Z",
+          "after": [
+            "GA-ALL"
+          ],
+          "before": [
+            "GA-ALL",
+            "GA-RESP"
+          ],
+          "reason": "Remove Alex from Response-Team because Response operational access is no longer authorized following the transfer to Audit under ticket T502.",
+          "result": "accepted",
+          "target": "ad-alex",
+          "ticket": "T502",
+          "changed": [
+            "memberships"
+          ],
+          "activity": "group_member_removed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-12"
+        },
+        {
+          "id": "LA-84CAB0-13-1",
+          "seq": 13,
+          "time": "2026-09-28T13:13:00Z",
+          "after": [
+            "GA-ALL",
+            "GA-AUD"
+          ],
+          "before": [
+            "GA-ALL"
+          ],
+          "reason": "Add Alex to Audit-Team to grant authorized Audit department access following the transfer approved in HR-502 and APP-502 under ticket T502. Copy",
+          "result": "accepted",
+          "target": "ad-alex",
+          "ticket": "T502",
+          "changed": [
+            "memberships"
+          ],
+          "activity": "group_member_added",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-13"
+        },
+        {
+          "id": "LA-84CAB0-14-1",
+          "seq": 14,
+          "time": "2026-09-28T13:14:00Z",
+          "after": {
+            "dn": "CN=Alex Morgan,OU=Audit,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+            "ou": "OU-AUD"
+          },
+          "before": {
+            "dn": "CN=Alex Morgan,OU=Response,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+            "ou": "OU-RESP"
+          },
+          "reason": "Move Alex's Active Directory account to the Audit OU to align organizational placement with the department transfer under ticket T502.",
+          "result": "accepted",
+          "target": "ad-alex",
+          "ticket": "T502",
+          "changed": [
+            "ou",
+            "dn"
+          ],
+          "activity": "ou_changed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-14"
+        },
+        {
+          "id": "LA-84CAB0-15-1",
+          "seq": 15,
+          "time": "2026-09-28T13:15:00Z",
+          "after": [],
+          "before": [
+            "GC-RESP"
+          ],
+          "reason": "Remove Alex from Response-Operators to revoke former Response operational access following the department transfer to Audit under ticket T502.",
+          "result": "accepted",
+          "target": "cl-alex",
+          "ticket": "T502",
+          "changed": [
+            "memberships"
+          ],
+          "activity": "group_member_removed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-15"
+        },
+        {
+          "id": "LA-84CAB0-16-1",
+          "seq": 16,
+          "time": "2026-09-28T13:16:00Z",
+          "after": [
+            "GC-AUD"
+          ],
+          "before": [],
+          "reason": "Add Alex to Audit-Reviewers to grant authorized access to Audit Evidence as approved in APP-502 under ticket T502.",
+          "result": "accepted",
+          "target": "cl-alex",
+          "ticket": "T502",
+          "changed": [
+            "memberships"
+          ],
+          "activity": "group_member_added",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-16"
+        }
+      ],
+      "groups": [],
+      "signins": [],
+      "tickets": [],
+      "accounts": [
+        {
+          "dn": "CN=Alex Morgan,OU=Audit,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+          "ou": "OU-AUD",
+          "dir": "AD",
+          "key": "ad-alex",
+          "mfa": "not_in_scope",
+          "upn": "alex@ad.cloudheights.example",
+          "dept": "DEP-AUD",
+          "groups": [
+            "GA-ALL",
+            "GA-AUD"
+          ],
+          "locked": false,
+          "ouName": "Audit",
+          "person": {
+            "ad": "ad-alex",
+            "key": "P01",
+            "dept": "DEP-AUD",
+            "hrId": "CH-001",
+            "name": "Alex Morgan",
+            "cloud": "cl-alex",
+            "status": "active"
+          },
+          "status": "enabled",
+          "username": "alex",
+          "mustChange": false,
+          "failedCount": 0,
+          "activeSessions": [
+            "SES-84CAB0-21"
+          ],
+          "effectiveAccess": [
+            {
+              "paths": [
+                {
+                  "kind": "acl",
+                  "group": "GA-ALL",
+                  "scope": "R-HAND"
+                }
+              ],
+              "action": "read",
+              "resource": "R-HAND"
+            },
+            {
+              "paths": [
+                {
+                  "kind": "acl",
+                  "group": "GA-AUD",
+                  "scope": "R-ADAUD"
+                }
+              ],
+              "action": "read",
+              "resource": "R-ADAUD"
+            }
+          ],
+          "securityRevision": 1,
+          "credentialVersion": 1
+        },
+        {
+          "dn": null,
+          "ou": null,
+          "dir": "CLOUD",
+          "key": "cl-alex",
+          "mfa": "enrolled",
+          "upn": "alex@cvi-training.example",
+          "dept": "DEP-AUD",
+          "groups": [
+            "GC-AUD"
+          ],
+          "locked": false,
+          "ouName": null,
+          "person": {
+            "ad": "ad-alex",
+            "key": "P01",
+            "dept": "DEP-AUD",
+            "hrId": "CH-001",
+            "name": "Alex Morgan",
+            "cloud": "cl-alex",
+            "status": "active"
+          },
+          "status": "enabled",
+          "username": "alex",
+          "mustChange": false,
+          "failedCount": 0,
+          "activeSessions": [
+            "SES-84CAB0-17"
+          ],
+          "effectiveAccess": [
+            {
+              "paths": [
+                {
+                  "kind": "role",
+                  "role": "RL-AUD",
+                  "group": "GC-AUD",
+                  "scope": "R-AUD",
+                  "assignment": "AS-05"
+                }
+              ],
+              "action": "read",
+              "resource": "R-AUD"
+            },
+            {
+              "paths": [
+                {
+                  "kind": "role",
+                  "role": "RL-AUD",
+                  "group": "GC-AUD",
+                  "scope": "R-AUD",
+                  "assignment": "AS-05"
+                }
+              ],
+              "action": "export",
+              "resource": "R-AUD"
+            }
+          ],
+          "securityRevision": 1,
+          "credentialVersion": 1
+        }
+      ],
+      "historical": [],
+      "captured_revision": 25
+    }
+  },
+  {
+    "id": "EV-84CAB0-004",
+    "slot": "E14",
+    "mission": "M05",
+    "title": "Finley session/status/revocation evidence",
+    "captured_revision": 29,
+    "content_hash": "1762ffcb1a66d7c2a52e3713b6219ef3b9387061e43b031f392170893fcd685b",
+    "origin": "simulator_capture",
+    "caption": "The snapshots and audits show that Finley's cloud account was disabled and session revocation was performed under T503, while the AD account remains enabled. The new cloud sign-in failed because the account was disabled; no old-session retest was available.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [],
+      "audits": [
+        {
+          "id": "LA-84CAB0-27-1",
+          "seq": 27,
+          "time": "2026-09-28T13:27:00Z",
+          "after": {
+            "status": "disabled",
+            "sessionsRevoked": 0,
+            "securityRevision": 2
+          },
+          "before": {
+            "status": "enabled",
+            "securityRevision": 1
+          },
+          "reason": "Disable Finley's cloud account per HR-503 termination approval. Preserve records and logs.",
+          "result": "accepted",
+          "target": "cl-finley",
+          "ticket": "T503",
+          "changed": [
+            "status",
+            "securityRevision",
+            "sessions"
+          ],
+          "activity": "account_status_changed",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-27"
+        },
+        {
+          "id": "LA-84CAB0-28-1",
+          "seq": 28,
+          "time": "2026-09-28T13:28:00Z",
+          "after": {
+            "sessionsRevoked": 0,
+            "securityRevision": 3
+          },
+          "before": null,
+          "reason": "Revoke Finley's cloud sessions per HR-503 termination approval.",
+          "result": "accepted",
+          "target": "cl-finley",
+          "ticket": "T503",
+          "changed": [
+            "sessions",
+            "securityRevision"
+          ],
+          "activity": "sessions_revoked",
+          "actorKind": "learner",
+          "targetType": "account",
+          "correlation": "LC-84CAB0-28"
+        }
+      ],
+      "groups": [],
+      "signins": [
+        {
+          "id": "LS-84CAB0-29-1",
+          "raw": {
+            "user": "finley@cvi-training.example",
+            "reason": "ACCOUNT_DISABLED",
+            "outcome": "failure",
+            "event_id": "LS-84CAB0-29-1",
+            "time_utc": "2026-09-28T13:29:00Z",
+            "device_id": "managed-finley",
+            "source_ip": "192.0.2.14",
+            "mfa_detail": "not_recorded",
+            "application": "CaseDesk",
+            "correlation_id": "LC-84CAB0-29",
+            "scenario_location": "Office-A",
+            "authentication_method": "password"
+          },
+          "seq": 29,
+          "account": "cl-finley"
+        }
+      ],
+      "tickets": [],
+      "accounts": [
+        {
+          "dn": "CN=Finley Ross,OU=Support,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+          "ou": "OU-SUP",
+          "dir": "AD",
+          "key": "ad-finley",
+          "mfa": "not_in_scope",
+          "upn": "finley@ad.cloudheights.example",
+          "dept": "DEP-SUP",
+          "groups": [
+            "GA-ALL",
+            "GA-SUP"
+          ],
+          "locked": false,
+          "ouName": "Support",
+          "person": {
+            "ad": "ad-finley",
+            "key": "P06",
+            "dept": "DEP-SUP",
+            "hrId": "CH-006",
+            "name": "Finley Ross",
+            "cloud": "cl-finley",
+            "status": "contractor_ending"
+          },
+          "status": "enabled",
+          "username": "finley",
+          "mustChange": false,
+          "failedCount": 0,
+          "activeSessions": [],
+          "effectiveAccess": [
+            {
+              "paths": [
+                {
+                  "kind": "acl",
+                  "group": "GA-ALL",
+                  "scope": "R-HAND"
+                }
+              ],
+              "action": "read",
+              "resource": "R-HAND"
+            }
+          ],
+          "securityRevision": 1,
+          "credentialVersion": 1
+        },
+        {
+          "dn": null,
+          "ou": null,
+          "dir": "CLOUD",
+          "key": "cl-finley",
+          "mfa": "enrolled",
+          "upn": "finley@cvi-training.example",
+          "dept": "DEP-SUP",
+          "groups": [
+            "GC-READ"
+          ],
+          "locked": false,
+          "ouName": null,
+          "person": {
+            "ad": "ad-finley",
+            "key": "P06",
+            "dept": "DEP-SUP",
+            "hrId": "CH-006",
+            "name": "Finley Ross",
+            "cloud": "cl-finley",
+            "status": "contractor_ending"
+          },
+          "status": "disabled",
+          "username": "finley",
+          "mustChange": false,
+          "failedCount": 0,
+          "activeSessions": [],
+          "effectiveAccess": [
+            {
+              "paths": [
+                {
+                  "kind": "role",
+                  "role": "RL-READ",
+                  "group": "GC-READ",
+                  "scope": "R-CASE",
+                  "assignment": "AS-02"
+                }
+              ],
+              "action": "read",
+              "resource": "R-CASE"
+            }
+          ],
+          "securityRevision": 3,
+          "credentialVersion": 1
+        }
+      ],
+      "historical": [],
+      "captured_revision": 29
+    }
+  },
+  {
+    "id": "EV-84CAB0-005",
+    "slot": "E19",
+    "mission": "M06",
+    "title": "Completed case file / versioned export",
+    "captured_revision": 29,
+    "content_hash": "11603818992cfef34f3ee5b369fa2c21d2b845c0caa5094979f748c6e00836b8",
+    "origin": "simulator_capture",
+    "caption": "My downloaded Case File references these records to support the historical identity findings, sign-in and audit correlation, and benign comparison.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [],
+      "audits": [],
+      "groups": [],
+      "signins": [],
+      "tickets": [],
+      "accounts": [],
+      "historical": [
+        {
+          "user": "blair@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S002",
+          "time_utc": "2026-09-21T13:01:00Z",
+          "device_id": "managed-blair",
+          "source_ip": "192.0.2.11",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C002",
+          "scenario_location": "Office-A",
+          "authentication_method": "password"
+        },
+        {
+          "user": "blair@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S003",
+          "time_utc": "2026-09-21T13:02:00Z",
+          "device_id": "managed-blair",
+          "source_ip": "192.0.2.11",
+          "mfa_detail": "challenged_now",
+          "application": "CaseDesk",
+          "correlation_id": "C003",
+          "scenario_location": "Office-A",
+          "authentication_method": "password_plus_mfa"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S004",
+          "time_utc": "2026-09-21T14:00:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C004",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S005",
+          "time_utc": "2026-09-21T14:00:30Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C005",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S006",
+          "time_utc": "2026-09-21T14:01:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C006",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S007",
+          "time_utc": "2026-09-21T14:01:30Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C007",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S008",
+          "time_utc": "2026-09-21T14:02:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C008",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S009",
+          "time_utc": "2026-09-21T14:03:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "no_challenge_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C009",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "alex@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S010",
+          "time_utc": "2026-09-21T14:10:00Z",
+          "device_id": "managed-alex",
+          "source_ip": "192.0.2.10",
+          "mfa_detail": "satisfied_earlier",
+          "application": "CaseDesk",
+          "correlation_id": "C010",
+          "scenario_location": "Office-A",
+          "authentication_method": "existing_session"
+        },
+        {
+          "user": "alex@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S011",
+          "time_utc": "2026-09-21T14:12:00Z",
+          "device_id": "managed-alex",
+          "source_ip": "198.51.100.20",
+          "mfa_detail": "satisfied_earlier",
+          "application": "CaseDesk",
+          "correlation_id": "C011",
+          "scenario_location": "Remote-C",
+          "authentication_method": "existing_session"
+        },
+        {
+          "actor": "casey@cvi-training.example",
+          "result": "success",
+          "target": "casey@cvi-training.example",
+          "activity": "group_member_added",
+          "event_id": "A002",
+          "time_utc": "2026-09-21T14:04:00Z",
+          "after_value": "Privileged-Operators",
+          "before_value": "none",
+          "correlation_id": "C009",
+          "approval_ticket": "none_recorded"
+        }
+      ],
+      "captured_revision": 29
+    }
+  },
+  {
+    "id": "EV-84CAB0-006",
+    "slot": "E17",
+    "mission": "M06",
+    "title": "Two distinct findings with raw-event references and correlation",
+    "captured_revision": 29,
+    "content_hash": "87c4ad5d63ea893bdb275a6fae2d16bf8bd844f2e1c898b1ca86a093c0656d8b",
+    "origin": "simulator_capture",
+    "caption": "The records support suspected account compromise and privilege escalation for Casey and potential session hijacking for Alex. S009 and A002 share correlation ID C009, linking the successful sign-in and privileged group addition without proving causation.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [],
+      "audits": [],
+      "groups": [],
+      "signins": [],
+      "tickets": [],
+      "accounts": [],
+      "historical": [
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S004",
+          "time_utc": "2026-09-21T14:00:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C004",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S005",
+          "time_utc": "2026-09-21T14:00:30Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C005",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S006",
+          "time_utc": "2026-09-21T14:01:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C006",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S007",
+          "time_utc": "2026-09-21T14:01:30Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C007",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S008",
+          "time_utc": "2026-09-21T14:02:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C008",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "casey@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S009",
+          "time_utc": "2026-09-21T14:03:00Z",
+          "device_id": "unknown-device",
+          "source_ip": "203.0.113.77",
+          "mfa_detail": "no_challenge_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C009",
+          "scenario_location": "Remote-B",
+          "authentication_method": "password"
+        },
+        {
+          "user": "alex@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S010",
+          "time_utc": "2026-09-21T14:10:00Z",
+          "device_id": "managed-alex",
+          "source_ip": "192.0.2.10",
+          "mfa_detail": "satisfied_earlier",
+          "application": "CaseDesk",
+          "correlation_id": "C010",
+          "scenario_location": "Office-A",
+          "authentication_method": "existing_session"
+        },
+        {
+          "user": "alex@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S011",
+          "time_utc": "2026-09-21T14:12:00Z",
+          "device_id": "managed-alex",
+          "source_ip": "198.51.100.20",
+          "mfa_detail": "satisfied_earlier",
+          "application": "CaseDesk",
+          "correlation_id": "C011",
+          "scenario_location": "Remote-C",
+          "authentication_method": "existing_session"
+        },
+        {
+          "actor": "casey@cvi-training.example",
+          "result": "success",
+          "target": "casey@cvi-training.example",
+          "activity": "group_member_added",
+          "event_id": "A002",
+          "time_utc": "2026-09-21T14:04:00Z",
+          "after_value": "Privileged-Operators",
+          "before_value": "none",
+          "correlation_id": "C009",
+          "approval_ticket": "none_recorded"
+        }
+      ],
+      "captured_revision": 29
+    }
+  },
+  {
+    "id": "EV-84CAB0-007",
+    "slot": "E18",
+    "mission": "M06",
+    "title": "Benign/ambiguous comparison",
+    "captured_revision": 29,
+    "content_hash": "5e1f318942c95010f0c1f4abf7191dec1996621f6b24670ecf04056d6f6449ee",
+    "origin": "simulator_capture",
+    "caption": "These records show a failed sign-in followed by a successful sign-in, which may indicate a corrected password entry. The information is limited because the records alone cannot establish account compromise or malicious activity.",
+    "snapshot": {
+      "seed": "chic-w11-v1",
+      "tests": [],
+      "audits": [],
+      "groups": [],
+      "signins": [],
+      "tickets": [],
+      "accounts": [],
+      "historical": [
+        {
+          "user": "blair@cvi-training.example",
+          "reason": "incorrect_password",
+          "outcome": "failure",
+          "event_id": "S002",
+          "time_utc": "2026-09-21T13:01:00Z",
+          "device_id": "managed-blair",
+          "source_ip": "192.0.2.11",
+          "mfa_detail": "not_recorded",
+          "application": "CaseDesk",
+          "correlation_id": "C002",
+          "scenario_location": "Office-A",
+          "authentication_method": "password"
+        },
+        {
+          "user": "blair@cvi-training.example",
+          "reason": "accepted",
+          "outcome": "success",
+          "event_id": "S003",
+          "time_utc": "2026-09-21T13:02:00Z",
+          "device_id": "managed-blair",
+          "source_ip": "192.0.2.11",
+          "mfa_detail": "challenged_now",
+          "application": "CaseDesk",
+          "correlation_id": "C003",
+          "scenario_location": "Office-A",
+          "authentication_method": "password_plus_mfa"
+        }
+      ],
+      "captured_revision": 29
+    }
+  }
+]

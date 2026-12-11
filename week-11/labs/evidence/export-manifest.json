@@ -1,0 +1,63 @@
+{
+  "seed": "chic-w11-v1",
+  "attempt": "attempt 84CAB0",
+  "state_revision": 29,
+  "text_revision": 80,
+  "exported_at": "2026-12-11T02:26:31.040Z",
+  "draft": false,
+  "provenance": "Fictional Cloud Heights simulation. Historical records are fabricated; live records were produced by this attempt.",
+  "files": [
+    {
+      "path": "week-11/labs/lab-01-identity-directory.md",
+      "sha256": "3c63ad7efa4cf18fc02e51807c323b2781643c5a96ec7b24c3e043a35eb3e723"
+    },
+    {
+      "path": "week-11/labs/lab-02-authentication-vs-authorization.md",
+      "sha256": "1c4ed2fd7c5e4c6a838efbbe1d8235900cced84338ea4fe08db6b4435c2b78df"
+    },
+    {
+      "path": "week-11/labs/lab-03-build-and-manage-directory.md",
+      "sha256": "f35647ab9eb6ab670eb637f2a3000fe037f3df5d853bdaee4440f29f1ea0932f"
+    },
+    {
+      "path": "week-11/labs/lab-04-least-privilege-challenge.md",
+      "sha256": "c8970161beeba3b80a231f7230f1283db0c265d63c63ba330accd734b35d7dfa"
+    },
+    {
+      "path": "week-11/labs/lab-05-joiner-mover-leaver.md",
+      "sha256": "2272c5db88293183c6f872e4f1b6ea985fbbee8ada47511e146d221e10b1d736"
+    },
+    {
+      "path": "week-11/labs/lab-06-identity-investigation-case-file.md",
+      "sha256": "45a7853e1d8c5a8e659bbd3d0d77ebc6de4061dd3e29462a870b162f73b57d80"
+    },
+    {
+      "path": "week-11/README.md",
+      "sha256": "401b37a584b0852c5c451bc13dbcc14e8afdce1e5091156a9a75cc1af379c6c5"
+    },
+    {
+      "path": "week-11/labs/README.md",
+      "sha256": "176567328b50fbf40374bc85f6524f738620bf1e140040c563ce145346c531cf"
+    },
+    {
+      "path": "week-11/labs/evidence/week11-evidence.json",
+      "sha256": "8e2b0ca3401743602fb9ba560aded5201109d817c067d60665da760394f91a87"
+    },
+    {
+      "path": "week-11/labs/evidence/week11-evidence-index.md",
+      "sha256": "0867049f077a3bc17f4cfa91c37b81bb0639c5415f1514a711ab9214262672e2"
+    },
+    {
+      "path": "week-11/labs/evidence/historical-signins.tsv",
+      "sha256": "a5b2a8bdd1b79953505155c0bdfee44e1d5ad0897fb71f4b67c01cfbacc72f07"
+    },
+    {
+      "path": "week-11/labs/evidence/historical-audit.tsv",
+      "sha256": "a97248236c037e8c79ebd48a27ee85585949879218558ae712873d3b2a1d7bd8"
+    },
+    {
+      "path": "week-11/labs/evidence/simulator-activity.json",
+      "sha256": "869c0e0b6f4afb5891642fe096a2cbcb7f0282a390616e27e9a4158ee4eb9a9a"
+    }
+  ]
+}

@@ -1,0 +1,949 @@
+{
+  "source": "LIVE — your simulated activity (fictional)",
+  "signins": [
+    {
+      "id": "LS-84CAB0-1-1",
+      "raw": {
+        "user": "blair@cvi-training.example",
+        "reason": "accepted",
+        "outcome": "success",
+        "event_id": "LS-84CAB0-1-1",
+        "time_utc": "2026-09-28T13:01:00Z",
+        "device_id": "managed-blair",
+        "source_ip": "192.0.2.11",
+        "mfa_detail": "challenged_now",
+        "application": "CaseDesk",
+        "correlation_id": "LC-84CAB0-1",
+        "scenario_location": "Office-A",
+        "authentication_method": "password_plus_mfa"
+      },
+      "seq": 1,
+      "account": "cl-blair"
+    },
+    {
+      "id": "LS-84CAB0-17-1",
+      "raw": {
+        "user": "alex@cvi-training.example",
+        "reason": "accepted",
+        "outcome": "success",
+        "event_id": "LS-84CAB0-17-1",
+        "time_utc": "2026-09-28T13:17:00Z",
+        "device_id": "managed-alex",
+        "source_ip": "192.0.2.10",
+        "mfa_detail": "challenged_now",
+        "application": "CaseDesk",
+        "correlation_id": "LC-84CAB0-17",
+        "scenario_location": "Office-A",
+        "authentication_method": "password_plus_mfa"
+      },
+      "seq": 17,
+      "account": "cl-alex"
+    },
+    {
+      "id": "LS-84CAB0-21-1",
+      "raw": {
+        "user": "alex@ad.cloudheights.example",
+        "reason": "accepted",
+        "outcome": "success",
+        "event_id": "LS-84CAB0-21-1",
+        "time_utc": "2026-09-28T13:21:00Z",
+        "device_id": "managed-alex",
+        "source_ip": "192.0.2.10",
+        "mfa_detail": "not_recorded",
+        "application": "AD-Logon (simulated)",
+        "correlation_id": "LC-84CAB0-21",
+        "scenario_location": "Office-A",
+        "authentication_method": "password"
+      },
+      "seq": 21,
+      "account": "ad-alex"
+    },
+    {
+      "id": "LS-84CAB0-29-1",
+      "raw": {
+        "user": "finley@cvi-training.example",
+        "reason": "ACCOUNT_DISABLED",
+        "outcome": "failure",
+        "event_id": "LS-84CAB0-29-1",
+        "time_utc": "2026-09-28T13:29:00Z",
+        "device_id": "managed-finley",
+        "source_ip": "192.0.2.14",
+        "mfa_detail": "not_recorded",
+        "application": "CaseDesk",
+        "correlation_id": "LC-84CAB0-29",
+        "scenario_location": "Office-A",
+        "authentication_method": "password"
+      },
+      "seq": 29,
+      "account": "cl-finley"
+    }
+  ],
+  "audits": [
+    {
+      "id": "LA-84CAB0-2-2",
+      "seq": 2,
+      "time": "2026-09-28T13:02:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-2-1",
+        "action": "read",
+        "account": "cl-blair",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-LAND",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-2"
+    },
+    {
+      "id": "LA-84CAB0-3-2",
+      "seq": 3,
+      "time": "2026-09-28T13:03:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-3-1",
+        "action": "read",
+        "account": "cl-blair",
+        "reasons": [
+          "NO_MATCHING_GRANT"
+        ],
+        "decision": "deny"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-CASE",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-3"
+    },
+    {
+      "id": "LA-84CAB0-4-1",
+      "seq": 4,
+      "time": "2026-09-28T13:04:00Z",
+      "after": [
+        "GC-JUN",
+        "GC-READ"
+      ],
+      "before": [
+        "GC-JUN"
+      ],
+      "reason": "Add Blair to Case-Readers to grant read-only access to Case Summaries as approved in APP-201 under ticket T201. No editing or credential changes are authorized.",
+      "result": "accepted",
+      "target": "cl-blair",
+      "ticket": "T201",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_added",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-4"
+    },
+    {
+      "id": "LA-84CAB0-5-2",
+      "seq": 5,
+      "time": "2026-09-28T13:05:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-5-1",
+        "action": "read",
+        "account": "cl-blair",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-CASE",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-5"
+    },
+    {
+      "id": "LA-84CAB0-6-2",
+      "seq": 6,
+      "time": "2026-09-28T13:06:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-6-1",
+        "action": "update",
+        "account": "cl-blair",
+        "reasons": [
+          "NO_MATCHING_GRANT"
+        ],
+        "decision": "deny"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-CASE",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-6"
+    },
+    {
+      "id": "LA-84CAB0-7-1",
+      "seq": 7,
+      "time": "2026-09-28T13:07:00Z",
+      "after": {
+        "dn": "CN=Alex Morgan,OU=Response,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+        "ou": "OU-RESP"
+      },
+      "before": {
+        "dn": "CN=Alex Morgan,OU=Response,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+        "ou": "OU-RESP"
+      },
+      "reason": "2. Transfer Alex from Response to Audit as authorized by HR-502 and APP-502 under ticket T502.",
+      "result": "no_op",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [],
+      "activity": "ou_changed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-7"
+    },
+    {
+      "id": "LA-84CAB0-8-1",
+      "seq": 8,
+      "time": "2026-09-28T13:08:00Z",
+      "after": "DEP-AUD",
+      "before": "DEP-RESP",
+      "result": "accepted",
+      "target": "P01",
+      "ticket": "T502",
+      "changed": [
+        "department"
+      ],
+      "activity": "department_changed",
+      "actorKind": "learner",
+      "targetType": "person",
+      "correlation": "LC-84CAB0-8"
+    },
+    {
+      "id": "LA-84CAB0-8-2",
+      "seq": 8,
+      "time": "2026-09-28T13:08:00Z",
+      "after": "DEP-AUD",
+      "before": "DEP-RESP",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "department"
+      ],
+      "activity": "department_changed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-8"
+    },
+    {
+      "id": "LA-84CAB0-8-3",
+      "seq": 8,
+      "time": "2026-09-28T13:08:00Z",
+      "after": "DEP-AUD",
+      "before": "DEP-RESP",
+      "result": "accepted",
+      "target": "cl-alex",
+      "ticket": "T502",
+      "changed": [
+        "department"
+      ],
+      "activity": "department_changed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-8"
+    },
+    {
+      "id": "LA-84CAB0-9-1",
+      "seq": 9,
+      "time": "2026-09-28T13:09:00Z",
+      "after": [
+        "GA-RESP"
+      ],
+      "before": [
+        "GA-ALL",
+        "GA-RESP"
+      ],
+      "reason": "2. Transfer Alex from Response to Audit as authorized by HR-502 and APP-502 under ticket T502.",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_removed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-9"
+    },
+    {
+      "id": "LA-84CAB0-10-1",
+      "seq": 10,
+      "time": "2026-09-28T13:10:00Z",
+      "after": [
+        "GA-ALL",
+        "GA-RESP"
+      ],
+      "before": [
+        "GA-RESP"
+      ],
+      "reason": "2. Transfer Alex from Response to Audit as authorized by HR-502 and APP-502 under ticket T502.",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_added",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-10"
+    },
+    {
+      "id": "LA-84CAB0-11-1",
+      "seq": 11,
+      "time": "2026-09-28T13:11:00Z",
+      "after": [
+        "GA-ALL",
+        "GA-RESP"
+      ],
+      "before": [
+        "GA-ALL",
+        "GA-RESP"
+      ],
+      "reason": "Restore All-Staff membership following an accidental removal to preserve Staff Handbook access as required by ticket T502.",
+      "result": "no_op",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [],
+      "activity": "group_member_added",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-11"
+    },
+    {
+      "id": "LA-84CAB0-12-1",
+      "seq": 12,
+      "time": "2026-09-28T13:12:00Z",
+      "after": [
+        "GA-ALL"
+      ],
+      "before": [
+        "GA-ALL",
+        "GA-RESP"
+      ],
+      "reason": "Remove Alex from Response-Team because Response operational access is no longer authorized following the transfer to Audit under ticket T502.",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_removed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-12"
+    },
+    {
+      "id": "LA-84CAB0-13-1",
+      "seq": 13,
+      "time": "2026-09-28T13:13:00Z",
+      "after": [
+        "GA-ALL",
+        "GA-AUD"
+      ],
+      "before": [
+        "GA-ALL"
+      ],
+      "reason": "Add Alex to Audit-Team to grant authorized Audit department access following the transfer approved in HR-502 and APP-502 under ticket T502. Copy",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_added",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-13"
+    },
+    {
+      "id": "LA-84CAB0-14-1",
+      "seq": 14,
+      "time": "2026-09-28T13:14:00Z",
+      "after": {
+        "dn": "CN=Alex Morgan,OU=Audit,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+        "ou": "OU-AUD"
+      },
+      "before": {
+        "dn": "CN=Alex Morgan,OU=Response,OU=Staff,DC=ad,DC=cloudheights,DC=example",
+        "ou": "OU-RESP"
+      },
+      "reason": "Move Alex's Active Directory account to the Audit OU to align organizational placement with the department transfer under ticket T502.",
+      "result": "accepted",
+      "target": "ad-alex",
+      "ticket": "T502",
+      "changed": [
+        "ou",
+        "dn"
+      ],
+      "activity": "ou_changed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-14"
+    },
+    {
+      "id": "LA-84CAB0-15-1",
+      "seq": 15,
+      "time": "2026-09-28T13:15:00Z",
+      "after": [],
+      "before": [
+        "GC-RESP"
+      ],
+      "reason": "Remove Alex from Response-Operators to revoke former Response operational access following the department transfer to Audit under ticket T502.",
+      "result": "accepted",
+      "target": "cl-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_removed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-15"
+    },
+    {
+      "id": "LA-84CAB0-16-1",
+      "seq": 16,
+      "time": "2026-09-28T13:16:00Z",
+      "after": [
+        "GC-AUD"
+      ],
+      "before": [],
+      "reason": "Add Alex to Audit-Reviewers to grant authorized access to Audit Evidence as approved in APP-502 under ticket T502.",
+      "result": "accepted",
+      "target": "cl-alex",
+      "ticket": "T502",
+      "changed": [
+        "memberships"
+      ],
+      "activity": "group_member_added",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-16"
+    },
+    {
+      "id": "LA-84CAB0-18-2",
+      "seq": 18,
+      "time": "2026-09-28T13:18:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-18-1",
+        "action": "read",
+        "account": "cl-alex",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-AUD",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-18"
+    },
+    {
+      "id": "LA-84CAB0-19-2",
+      "seq": 19,
+      "time": "2026-09-28T13:19:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-19-1",
+        "action": "read",
+        "account": "cl-alex",
+        "reasons": [
+          "NO_MATCHING_GRANT"
+        ],
+        "decision": "deny"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-QUEUE",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-19"
+    },
+    {
+      "id": "LA-84CAB0-20-2",
+      "seq": 20,
+      "time": "2026-09-28T13:20:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-20-1",
+        "action": "read",
+        "account": "cl-alex",
+        "reasons": [
+          "NO_MATCHING_GRANT"
+        ],
+        "decision": "deny"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-ABAC",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-20"
+    },
+    {
+      "id": "LA-84CAB0-22-2",
+      "seq": 22,
+      "time": "2026-09-28T13:22:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-22-1",
+        "action": "read",
+        "account": "ad-alex",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-HAND",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-22"
+    },
+    {
+      "id": "LA-84CAB0-23-2",
+      "seq": 23,
+      "time": "2026-09-28T13:23:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-23-1",
+        "action": "read",
+        "account": "ad-alex",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-ADAUD",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-23"
+    },
+    {
+      "id": "LA-84CAB0-24-2",
+      "seq": 24,
+      "time": "2026-09-28T13:24:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-24-1",
+        "action": "read",
+        "account": "ad-alex",
+        "reasons": [
+          "NO_MATCHING_GRANT"
+        ],
+        "decision": "deny"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-ADRESP",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-24"
+    },
+    {
+      "id": "LA-84CAB0-25-2",
+      "seq": 25,
+      "time": "2026-09-28T13:25:00Z",
+      "after": {
+        "mode": "current-access",
+        "test": "AT-84CAB0-25-1",
+        "action": "export",
+        "account": "cl-alex",
+        "reasons": [
+          "ALLOW"
+        ],
+        "decision": "allow"
+      },
+      "before": null,
+      "result": "accepted",
+      "target": "R-AUD",
+      "ticket": null,
+      "changed": [],
+      "activity": "access_test",
+      "actorKind": "learner",
+      "targetType": "resource",
+      "correlation": "LC-84CAB0-25"
+    },
+    {
+      "id": "LA-84CAB0-26-1",
+      "seq": 26,
+      "time": "2026-09-28T13:26:00Z",
+      "after": "resolved",
+      "before": "open",
+      "reason": "Transferred Alex to Audit across HR and both directories, removed former Response access, and granted approved Audit access. Retests confirmed Audit access was allowed, Response access was denied, and Staff Handbook access was retained. After-change evidence was saved in E13; before-change tests were not captured.",
+      "result": "accepted",
+      "target": "T502",
+      "ticket": "T502",
+      "changed": [
+        "status"
+      ],
+      "activity": "ticket_resolved",
+      "actorKind": "learner",
+      "targetType": "ticket",
+      "correlation": "LC-84CAB0-26"
+    },
+    {
+      "id": "LA-84CAB0-27-1",
+      "seq": 27,
+      "time": "2026-09-28T13:27:00Z",
+      "after": {
+        "status": "disabled",
+        "sessionsRevoked": 0,
+        "securityRevision": 2
+      },
+      "before": {
+        "status": "enabled",
+        "securityRevision": 1
+      },
+      "reason": "Disable Finley's cloud account per HR-503 termination approval. Preserve records and logs.",
+      "result": "accepted",
+      "target": "cl-finley",
+      "ticket": "T503",
+      "changed": [
+        "status",
+        "securityRevision",
+        "sessions"
+      ],
+      "activity": "account_status_changed",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-27"
+    },
+    {
+      "id": "LA-84CAB0-28-1",
+      "seq": 28,
+      "time": "2026-09-28T13:28:00Z",
+      "after": {
+        "sessionsRevoked": 0,
+        "securityRevision": 3
+      },
+      "before": null,
+      "reason": "Revoke Finley's cloud sessions per HR-503 termination approval.",
+      "result": "accepted",
+      "target": "cl-finley",
+      "ticket": "T503",
+      "changed": [
+        "sessions",
+        "securityRevision"
+      ],
+      "activity": "sessions_revoked",
+      "actorKind": "learner",
+      "targetType": "account",
+      "correlation": "LC-84CAB0-28"
+    }
+  ],
+  "accessTests": [
+    {
+      "id": "AT-84CAB0-2-1",
+      "seq": 2,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "role",
+          "role": "RL-LAND",
+          "group": "GC-JUN",
+          "scope": "R-LAND",
+          "assignment": "AS-01"
+        }
+      ],
+      "action": "read",
+      "device": "managed-blair",
+      "account": "cl-blair",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-1",
+      "decision": "allow",
+      "resource": "R-LAND",
+      "revision": 2,
+      "memberships": [
+        "GC-JUN"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-3-1",
+      "seq": 3,
+      "mode": "current-access",
+      "paths": [],
+      "action": "read",
+      "device": "managed-blair",
+      "account": "cl-blair",
+      "reasons": [
+        "NO_MATCHING_GRANT"
+      ],
+      "session": "SES-84CAB0-1",
+      "decision": "deny",
+      "resource": "R-CASE",
+      "revision": 3,
+      "memberships": [
+        "GC-JUN"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-5-1",
+      "seq": 5,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "role",
+          "role": "RL-READ",
+          "group": "GC-READ",
+          "scope": "R-CASE",
+          "assignment": "AS-02"
+        }
+      ],
+      "action": "read",
+      "device": "managed-blair",
+      "account": "cl-blair",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-1",
+      "decision": "allow",
+      "resource": "R-CASE",
+      "revision": 5,
+      "memberships": [
+        "GC-JUN",
+        "GC-READ"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-6-1",
+      "seq": 6,
+      "mode": "current-access",
+      "paths": [],
+      "action": "update",
+      "device": "managed-blair",
+      "account": "cl-blair",
+      "reasons": [
+        "NO_MATCHING_GRANT"
+      ],
+      "session": "SES-84CAB0-1",
+      "decision": "deny",
+      "resource": "R-CASE",
+      "revision": 6,
+      "memberships": [
+        "GC-JUN",
+        "GC-READ"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-18-1",
+      "seq": 18,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "role",
+          "role": "RL-AUD",
+          "group": "GC-AUD",
+          "scope": "R-AUD",
+          "assignment": "AS-05"
+        }
+      ],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "cl-alex",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-17",
+      "decision": "allow",
+      "resource": "R-AUD",
+      "revision": 18,
+      "memberships": [
+        "GC-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-19-1",
+      "seq": 19,
+      "mode": "current-access",
+      "paths": [],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "cl-alex",
+      "reasons": [
+        "NO_MATCHING_GRANT"
+      ],
+      "session": "SES-84CAB0-17",
+      "decision": "deny",
+      "resource": "R-QUEUE",
+      "revision": 19,
+      "memberships": [
+        "GC-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-20-1",
+      "seq": 20,
+      "mode": "current-access",
+      "paths": [],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "cl-alex",
+      "reasons": [
+        "NO_MATCHING_GRANT"
+      ],
+      "session": "SES-84CAB0-17",
+      "decision": "deny",
+      "resource": "R-ABAC",
+      "revision": 20,
+      "memberships": [
+        "GC-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-22-1",
+      "seq": 22,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "acl",
+          "group": "GA-ALL",
+          "scope": "R-HAND"
+        }
+      ],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "ad-alex",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-21",
+      "decision": "allow",
+      "resource": "R-HAND",
+      "revision": 22,
+      "memberships": [
+        "GA-ALL",
+        "GA-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-23-1",
+      "seq": 23,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "acl",
+          "group": "GA-AUD",
+          "scope": "R-ADAUD"
+        }
+      ],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "ad-alex",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-21",
+      "decision": "allow",
+      "resource": "R-ADAUD",
+      "revision": 23,
+      "memberships": [
+        "GA-ALL",
+        "GA-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-24-1",
+      "seq": 24,
+      "mode": "current-access",
+      "paths": [],
+      "action": "read",
+      "device": "managed-alex",
+      "account": "ad-alex",
+      "reasons": [
+        "NO_MATCHING_GRANT"
+      ],
+      "session": "SES-84CAB0-21",
+      "decision": "deny",
+      "resource": "R-ADRESP",
+      "revision": 24,
+      "memberships": [
+        "GA-ALL",
+        "GA-AUD"
+      ]
+    },
+    {
+      "id": "AT-84CAB0-25-1",
+      "seq": 25,
+      "mode": "current-access",
+      "paths": [
+        {
+          "kind": "role",
+          "role": "RL-AUD",
+          "group": "GC-AUD",
+          "scope": "R-AUD",
+          "assignment": "AS-05"
+        }
+      ],
+      "action": "export",
+      "device": "managed-alex",
+      "account": "cl-alex",
+      "reasons": [
+        "ALLOW"
+      ],
+      "session": "SES-84CAB0-17",
+      "decision": "allow",
+      "resource": "R-AUD",
+      "revision": 25,
+      "memberships": [
+        "GC-AUD"
+      ]
+    }
+  ]
+}
